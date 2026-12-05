@@ -31,9 +31,55 @@ function stripSamplingKnobs(init: RequestInit | undefined): RequestInit | undefi
   return { ...init, body: JSON.stringify(parsed) };
 }
 
+/**
+ * Claude 5 models can return non-text blocks (e.g. thinking) ahead of the
+ * answer. ~30 call sites read `response.content[0]` and require type "text",
+ * so for those models reorder the content array to put text blocks first.
+ * Non-streaming only (nothing in this app streams).
+ */
+async function textBlocksFirst(res: Response, model: string): Promise<Response> {
+  if (!CLAUDE5_MODEL.test(model) || !res.ok) return res;
+  const ct = res.headers.get("content-type") ?? "";
+  if (!ct.includes("application/json")) return res;
+  let body: Record<string, unknown>;
+  try {
+    body = (await res.clone().json()) as Record<string, unknown>;
+  } catch {
+    return res;
+  }
+  const content = body.content;
+  if (!Array.isArray(content) || content.length === 0) return res;
+  const isText = (b: unknown): boolean =>
+    typeof b === "object" && b !== null && (b as { type?: unknown }).type === "text";
+  if (isText(content[0])) return res;
+  const text = content.filter(isText);
+  if (text.length === 0) return res;
+  const others = content.filter((b) => !isText(b));
+  console.warn("anthropic.claude5_nontext_block_first", {
+    model,
+    blockTypes: content.map((b) => (b as { type?: string }).type),
+  });
+  const reordered = { ...body, content: [...text, ...others] };
+  return new Response(JSON.stringify(reordered), { status: res.status, statusText: res.statusText, headers: res.headers });
+}
+
+function modelFromInit(init: RequestInit | undefined): string {
+  if (!init || typeof init.body !== "string") return "";
+  try {
+    const m = (JSON.parse(init.body) as { model?: unknown }).model;
+    return typeof m === "string" ? m : "";
+  } catch {
+    return "";
+  }
+}
+
 export function createAnthropic(apiKey: string): Anthropic {
   return new Anthropic({
     apiKey,
-    fetch: (input, init) => fetch(input, stripSamplingKnobs(init as RequestInit | undefined)),
+    fetch: async (input, init) => {
+      const i = init as RequestInit | undefined;
+      const res = await fetch(input, stripSamplingKnobs(i));
+      return textBlocksFirst(res, modelFromInit(i));
+    },
   });
 }

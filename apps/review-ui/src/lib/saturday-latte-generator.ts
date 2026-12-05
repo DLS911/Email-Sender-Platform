@@ -1109,7 +1109,11 @@ export async function runWriterPhase(
   const latencyMs = Date.now() - start;
 
   const firstBlock = response.content[0];
-  if (!firstBlock || firstBlock.type !== "text") throw new Error("writer: no text block");
+  if (!firstBlock || firstBlock.type !== "text") {
+    throw new Error(
+      `writer: no text block (model=${WRITER_MODEL} stop_reason=${response.stop_reason} blocks=${response.content.map((b) => b.type).join(",") || "none"} out_tokens=${response.usage.output_tokens})`,
+    );
+  }
 
   let parsed = parseLatteContent(firstBlock.text);
   let inputTokens = response.usage.input_tokens;
