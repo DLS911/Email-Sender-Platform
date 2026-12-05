@@ -24,10 +24,17 @@ function stripSamplingKnobs(init: RequestInit | undefined): RequestInit | undefi
   }
   const model = typeof parsed.model === "string" ? parsed.model : "";
   if (!CLAUDE5_MODEL.test(model)) return init;
-  if (!("temperature" in parsed) && !("top_p" in parsed) && !("top_k" in parsed)) return init;
+  const hadKnobs = "temperature" in parsed || "top_p" in parsed || "top_k" in parsed;
   delete parsed.temperature;
   delete parsed.top_p;
   delete parsed.top_k;
+  // Claude 5 thinks by default. Observed 2026-12-05: the Latte writer got a
+  // single `thinking` block that consumed all 8,000 output tokens and no text
+  // (stop_reason=max_tokens). Every caller here wants a JSON answer, not
+  // reasoning, so turn thinking off unless the caller set it explicitly.
+  const hadThinking = "thinking" in parsed;
+  if (!hadThinking) parsed.thinking = { type: "disabled" };
+  if (!hadKnobs && hadThinking) return init;
   return { ...init, body: JSON.stringify(parsed) };
 }
 
