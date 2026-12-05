@@ -27,7 +27,7 @@ import type {
   TastingMenuItem,
 } from "./saturday-latte-html-template";
 
-const WRITER_MODEL = "claude-sonnet-4-5-20250929";
+const WRITER_MODEL = "claude-sonnet-5";
 const WRITER_TEMPERATURE = 0.55;
 const WRITER_MAX_TOKENS = 8000;
 const IMAGE_PROMPT_MODEL = "claude-haiku-4-5-20251001";

@@ -100,7 +100,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     html: rendered.html,
     text_body: rendered.text,
     sections,
-    model: "claude-sonnet-4-5-20250929",
+    model: "claude-sonnet-5",
     input_tokens: 0,
     output_tokens: 0,
     cost_usd: 0,

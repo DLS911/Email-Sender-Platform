@@ -141,7 +141,7 @@ export type DailyGrindIssue = {
   };
 };
 
-const MODEL = "claude-sonnet-4-5-20250929";
+const MODEL = "claude-sonnet-5";
 const RESEARCH_TEMPERATURE = 0;
 const RESEARCH_MAX_TOKENS = 5000;
 const WRITER_TEMPERATURE = 0.45;

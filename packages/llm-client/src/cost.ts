@@ -12,6 +12,7 @@ const PRICING: Record<string, Pricing> = {
   "claude-haiku-4-5-20251001": { input: 1, output: 5 },
   "claude-opus-4-20250514": { input: 15, output: 75 },
   "claude-sonnet-4-5-20250929": { input: 3, output: 15 },
+  "claude-sonnet-5": { input: 3, output: 15 }, // 2026-12-05: Sonnet 4.5 retired 2026-11-30; priced at Sonnet tier, verify against pricing page
 
   // OpenAI — openai.com/api/pricing
   "gpt-4o": { input: 2.5, output: 10 },

@@ -64,7 +64,7 @@ function block(
   return {
     id: `blk-${partial.sequence.toString().padStart(2, "0")}`,
     provider: partial.provider ?? "anthropic",
-    model: partial.model ?? "claude-sonnet-4-5-20250929",
+    model: partial.model ?? "claude-sonnet-5",
     temperature: partial.temperature ?? 0.3,
     inputTokens: partial.inputTokens ?? 8_000,
     outputTokens: partial.outputTokens ?? 1_400,
