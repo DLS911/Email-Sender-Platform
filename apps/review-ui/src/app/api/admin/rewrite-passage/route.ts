@@ -1,3 +1,4 @@
+import { createAnthropic } from "../../../../lib/anthropic-client";
 /**
  * Rewrite a single passage of copy in an existing issue.
  *
@@ -210,7 +211,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (!currentText) return NextResponse.json({ error: `no text at ${fieldPath}` }, { status: 400 });
 
   const start = Date.now();
-  const client = new Anthropic({ apiKey: anthropicKey });
+  const client = createAnthropic(anthropicKey);
   const userMsg = `SECTION: ${labelForPath(path)}
 FIELD PATH: ${fieldPath}
 

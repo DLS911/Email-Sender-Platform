@@ -1,3 +1,4 @@
+import { createAnthropic } from "./anthropic-client";
 /**
  * Saturday Morning Latte generator.
  *
@@ -2528,7 +2529,7 @@ export async function generateSaturdayLatteIssue(opts: {
 }): Promise<SaturdayLatteIssue> {
   const anthropicKey = opts.anthropicApiKey ?? process.env.ANTHROPIC_API_KEY;
   if (!anthropicKey) throw new Error("ANTHROPIC_API_KEY missing");
-  const client = new Anthropic({ apiKey: anthropicKey });
+  const client = createAnthropic(anthropicKey);
   const recentCoverStories = opts.recentCoverStories ?? [];
   const recentContext = opts.recentContext;
   const curatedBlock = formatCuratedForWriterLocal(opts.curated);

@@ -1,3 +1,4 @@
+import { createAnthropic } from "./anthropic-client";
 import Anthropic from "@anthropic-ai/sdk";
 import {
   CANONICAL_EXAMPLES,
@@ -4484,7 +4485,7 @@ export async function generateDailyGrindIssue(opts: {
 }): Promise<DailyGrindIssue> {
   const apiKey = opts.apiKey ?? process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY missing");
-  const client = new Anthropic({ apiKey });
+  const client = createAnthropic(apiKey);
   // Wall-clock timing anchor so stage markers below can show elapsed-s
   // in Vercel runtime logs even when the serverless function is killed
   // mid-pipeline (the pipeline[] array only persists if we reach the DB

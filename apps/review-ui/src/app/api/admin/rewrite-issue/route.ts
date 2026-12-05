@@ -1,3 +1,4 @@
+import { createAnthropic } from "../../../../lib/anthropic-client";
 /**
  * Rewrite an existing Daily Grind issue in a different tonal register.
  *
@@ -222,7 +223,7 @@ async function handle(req: Request): Promise<NextResponse> {
 
   logger.info("rewrite_issue.start", { source_date: issueDate, target_date: writeDate });
 
-  const client = new Anthropic({ apiKey: anthropicKey });
+  const client = createAnthropic(anthropicKey);
   const userPrompt = `Here is the original issue JSON. Rewrite it per the system instructions. ${userIntent}
 
 ORIGINAL ISSUE:
