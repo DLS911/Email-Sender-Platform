@@ -92,6 +92,14 @@ export function buildStylePassPrompt(input: StylePassInput): string {
 - Unsourced-survey tells: "industry surveys show," "studies show," "research shows," "data suggests," "experts agree" when not immediately followed by a named publisher and year → flag in styleNotes; do NOT invent a source, do NOT delete the sentence (that's the fact-check block's call)
 - Hedge sandwiches: "that's not to say," "that doesn't mean," "to be fair," "this isn't about," "of course" (as a pre-defense) → cut the hedge clause, keep the claim
 - Nested-clause syntax: "are the ones who," "is the one that," "tend to be those who" → restructure to subject-verb-object
+- Rhetorical tics Mark flagged as AI-ish (2026-12-07, Monday LPL issue). Rewrite each into one plain sentence that carries a fact:
+  - Antithesis pairs: "One group built it. The other borrowed it." / "You do not have to X. You have to Y." / "AUM tells you X; NNA tells you Y" (unless it is a verbatim quote)
+  - Announcer sentences: "The second finding is the one that should change a plan." / "The question for this week is..." / "That is the whole study in one line." / "That is the whole exercise."
+  - Objection-then-answer staging: "The obvious objection is... The study checked."
+  - "None of this says [stop X]." / "This is not about X. It is about Y."
+  - Two-word verdict fragments as sentences: "The study is big." / "The study checked." / "Same households, more assets."
+  - Manufactured feeling: "is going to bother me for a while," "stopped me," "stuck with me" when used as a device more than once per issue
+  - Mirror closers: "AUM tells you where you ended up; NNA tells you how you got there" style parallelism in Mark's own voice (fine inside a quoted source)
 
 **Sentence rhythm:**
 - Watch for sentence-pattern repetition within a section. If three consecutive sentences open the same way, vary one.

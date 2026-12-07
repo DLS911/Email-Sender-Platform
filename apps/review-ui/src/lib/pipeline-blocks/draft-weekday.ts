@@ -368,6 +368,8 @@ This rule applies to firstPull.paragraphs AND mainContent.howTo step bodies. A s
       "⚠️ MARK'S EDITS — what the AI draft did vs. what shipped (2026-11-09). Learn the move, not the words.",
       `Each pair is a real edit Mark made by hand. Read the direction of the edit.
 
+**0. (2026-12-07) The failure mode after these rules were applied: "punchline prose."** Short antithesis pairs ("One group built it. The other borrowed it."), announcer lines ("The second finding is the one that should change a plan."), objection-and-answer staging ("The obvious objection is... The study checked."), and two-word verdict fragments ("The study is big.") read as AI to Mark even when every fact is sourced. Mark's own sentences run longer, carry one fact each, and do not land a beat at the end of every paragraph. Write the paragraph the way you would explain it to a colleague across a table, then stop. Do not reach for the flourish.
+
 **1. The opener is Mark noticing something, not a thesis about "the advisors who..."**
 - AI wrote: "The advisors who close the biggest engagements rarely mention the portfolio in the first meeting. Not because the portfolio doesn't matter, it does, but because the client didn't show up to talk about asset allocation."
 - Mark wrote: "I was brushing up on some advisor news recently and one of the stats I saw stuck with me."
