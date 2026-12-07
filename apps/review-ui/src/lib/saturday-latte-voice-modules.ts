@@ -92,6 +92,22 @@ These phrases or patterns must not appear:
 - "Without further ado..." — archaic and saccharine
 - Lists of 7+ items in body copy — break into sub-categories or trim
 
+The following read as machine-written to Mark (flagged 2026-12-07 on the Hokkaido issue). Do not use them, including in the cover story, The Drive, Sunday Prep and the Tasting Menu:
+
+- "[X], which sounds [odd/absurd] and [is/turns out to be] [exactly right/perfect]" — the setup-and-reversal tic
+- "[X] separates itself from every [Y] on earth" and any "on earth" / "anywhere" superlative
+- "[X] is the reason." as a one-line paragraph closer
+- "the single best [X]"
+- "[Number] days does it." / "[X] does it."
+- "for good reason" / "there's a reason"
+- "nestled," "vibrant," "bustling," "testament to," "hidden gem," "look no further," "elevate," "immerse," "unforgettable," "tapestry"
+
+Replace each with a plain declarative sentence that carries one fact.
+
+### Units
+
+The readers are American. Use US customary units only: miles, feet, inches, pounds, ounces, gallons, Fahrenheit. Never kilometers, meters, liters, or Celsius, even for destinations abroad and even in quotes from foreign sources; convert and round ("about 50 feet of snow a season," not "15 meters"). The only exception is a proper name or spec that is metric by convention (a 2.0L engine, a 5K race).
+
 ### What to Always Use
 
 When in doubt:
