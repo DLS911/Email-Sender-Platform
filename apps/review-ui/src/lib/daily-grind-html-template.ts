@@ -87,6 +87,8 @@ export type DailyGrindContent = {
     ctaLabel?: string;
     ctaUrl?: string;
     theme?: "light" | "dark";
+    /** true = render no sponsor block at all (2026-12-11: Treasure pitch folded into the how-to instead). */
+    hidden?: boolean;
   };
 };
 
@@ -148,6 +150,7 @@ function renderTheNumber(theNumber: {
 }
 
 function renderSponsor(sponsor: DailyGrindContent["sponsor"]): string {
+  if (sponsor?.hidden) return "";
   const s = sponsor ?? {
     label: "A Word From Our Sponsor",
     headline: "Industry average: $5M. Our clients: $23M.",
@@ -352,7 +355,7 @@ export function renderDailyGrindHtml(
           <!-- SPONSOR — standing Castor Abbott block unless content.sponsor overrides it -->
           ${renderSponsor(content.sponsor)}
 
-          ${divider()}
+          ${content.sponsor?.hidden ? "" : divider()}
 
           <!-- HOW TO PRACTICE — formerly "The Tactic/Take/Story" label +
                mainContent.howTo box. 2026-10-22 template refresh: dropped
@@ -461,7 +464,7 @@ function renderText(content: DailyGrindContent, inputs: RenderInputs): string {
       lines.push("");
     }
   });
-  if (content.sponsor) {
+  if (content.sponsor && !content.sponsor.hidden) {
     lines.push(`=== ${(content.sponsor.label ?? "A WORD FROM OUR SPONSOR").toUpperCase()} ===`);
     lines.push("");
     lines.push(content.sponsor.headline);
