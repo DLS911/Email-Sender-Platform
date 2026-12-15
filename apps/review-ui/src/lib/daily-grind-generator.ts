@@ -3932,6 +3932,12 @@ ${availableForNumber})`;
         const fingerprint = claim.slice(0, 40);
         return contentBlob.includes(fingerprint);
       });
+      const survivedHigh = survivedClaims.filter((i) => i.severity === "high");
+      if (survivedHigh.length > 0) {
+        // 2026-12-15: a surviving HIGH claim (fabricated named person/quote/stat) must not ship.
+        pipeline.push({ name: "fact_check", status: "failed", latencyMs: Date.now() - factCheckStart, notes: `HARD STOP: ${survivedHigh.length} high-severity claim(s) still present after auto-correct. First: "${survivedHigh[0]?.claimInDraft?.slice(0, 140) ?? "?"}"`, data: { verdict: factResult.verdict, survivedIssues: survivedHigh.map((i) => ({ section: i.section, claimSnippet: i.claimInDraft?.slice(0, 160) ?? "", severity: i.severity })) } });
+        throw new Error(`fact_check_hard_stop: ${survivedHigh.length} fabricated high-severity claim(s) survived auto-correct: ${survivedHigh.map((i) => i.claimInDraft?.slice(0, 80)).join(" | ")}`);
+      }
       if (survivedClaims.length > 0) {
         pipeline.push({
           name: "fact_check",
@@ -3974,13 +3980,15 @@ ${availableForNumber})`;
         },
       });
     } else if (factResult.verdict === "reject") {
+      // 2026-12-15: reject means fabricated names/quotes/stats. Do not ship it.
       pipeline.push({
         name: "fact_check",
-        status: "warning",
+        status: "failed",
         latencyMs: Date.now() - factCheckStart,
-        notes: `verdict=reject (${factResult.issues.length} high-severity issues), shipping with warning. ${factResult.summary}`,
+        notes: `HARD STOP: verdict=reject (${factResult.issues.length} high-severity issues). ${factResult.summary}`,
         data: { verdict: factResult.verdict, issueCount: factResult.issues.length, issues: factResult.issues },
       });
+      throw new Error(`fact_check_hard_stop: reject — ${factResult.issues.slice(0, 3).map((i) => i.claimInDraft?.slice(0, 80)).join(" | ")}`);
     } else {
       pipeline.push({
         name: "fact_check",

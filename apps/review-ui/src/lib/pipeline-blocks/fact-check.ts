@@ -56,7 +56,7 @@ export function buildFactCheckPrompt(input: FactCheckInput): string {
 - Stats whose units are wrong (basis points vs. percentage points)
 - Stats applied to the wrong context (research says X about advisor pricing; draft applies it to client retention)
 
-**Names and entities.** Every named person, firm, vendor, or institution should appear in research. Flag:
+**Names and entities — HIGH severity, verdict reject.** Every named person, firm, vendor, or institution must appear in research text, not just in a URL. 2026-12-15: the writer invented two advisors ("Nick Ibello runs a $160M solo practice", "Cris Wallace") with invented quotes and attributed them to a real Kitces URL that contains neither name. That is the single worst failure this newsletter can ship (Mark: "is this real or fake"). A named person who is not in the research text is issueType "unsourced", severity "high", verdict "reject" — never medium, never auto-fixed by softening. Same for a direct quote whose words are not in research. Flag:
 - Names not in research (especially advisor names — MUST be anonymized in Story type)
 - Firm names that don't match research's specifics
 - Misspellings of names from research
