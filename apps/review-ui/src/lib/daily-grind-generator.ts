@@ -1341,7 +1341,7 @@ BANNED (unchanged from Round 6): "X isn't Y, it's Z", "Your X is broken/dead/wro
 ESCAPE VALVE — when the research honestly can't support a quantified prize for this topic, DO NOT FABRICATE a number. Fall back to a mechanism-tease OR captured-win OR time-to-payoff shape that still names a specific reader-owned win without a per-client-$ structure. Fabricated numbers destroy trust faster than a different headline shape.
 
 - Main article (firstPull.paragraphs): open with the UPSIDE the advisor can capture, OR a brief scene of an advisor who captured it, not a diagnostic of what everyone's doing wrong. The upside must appear in the FIRST paragraph with a concrete number if the research supports one.
-- How to Practice (mainContent.howTo): 3-5 labeled steps the advisor can execute Monday. Each step title names the move; each step body gives the mechanic and the specific gain that step produces.
+- How to Practice (mainContent.howTo): 3 labeled steps the advisor can execute Monday. Each step is a short scene with the exact words in quotes: what you say, what the prospect might say back, what you say to that.
 - Shot of Wisdom (ancientTruth): verse + reference only — output ancientTruth.application as empty string.
 
 If the research bundle only surfaces threats/problems, PICK A DIFFERENT ANGLE on that research: what's the upside hidden in it? What's the move an advisor who sees this clearly would make? That's the issue to write.`,
@@ -1360,7 +1360,7 @@ If the research bundle only surfaces threats/problems, PICK A DIFFERENT ANGLE on
 4. Each paragraph of the main article adds a NEW angle — no single theme word repeats across 3+ paragraphs.
 5. At least 3 sentences in the article run under 8 words for rhythm.
 6. mainContent.subhead states the email's insight in 5-10 ordinary words a reader could say out loud (e.g. "Find What They Need from What They Want"). Not a stat, not a diagnosis, not a branded protocol name — Mark rejected all three of those on 2026-11-09.
-7. mainContent.howTo has 3-5 labeled steps the reader can execute Monday. Each step is a specific move, not a platitude.
+7. mainContent.howTo has 3 labeled steps the reader can execute Monday, each written as dialogue with the exact words in quotes, not a principle.
 8. Shot of Wisdom (ancientTruth) uses a concrete metaphor — not "as believers" or "trust in His plan".
 9. P.S. is a specific, upside-oriented question that invites a real reply.
 10. Removed-section fields (theUnspoken, theFlip.conventional/reality, worthKnowing, mainContent.intro, mainContent.closing, groundsForThought, ancientTruth.application) are output as empty strings or empty arrays — do NOT write real content for them. They are not rendered.
