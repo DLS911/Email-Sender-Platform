@@ -1225,9 +1225,9 @@ function buildWriterUserPrompt(
 
 The reader-facing newsletter structure is now:
 1. Headline + preheader
-2. Main article (one unified piece — The Number stat + headline + 3-5 body paragraphs)
+2. Main article (one unified piece — The Number stat + headline + the body as 20-35 SHORT blocks, Mark's shape; see MAIN ARTICLE rules)
 3. Sponsor segment (template-injected, you don't write this)
-4. How to Practice (title + 3-5 labeled steps the advisor can execute)
+4. How to Practice (title + 3 labeled steps, each a short scene with the exact words in quotes)
 5. Shot of Wisdom (verse + reference + application)
 6. P.S.
 
