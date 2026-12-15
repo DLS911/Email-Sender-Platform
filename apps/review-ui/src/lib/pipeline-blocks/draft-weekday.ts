@@ -162,26 +162,22 @@ function contentTypeStructureRules(contentType: string): string {
 4. Why-this-works: ties to framework (Trust Stacking, Physician Model, GAP, etc.)
 5. Close: directive, no hedge
 
-For the howTo callout: 3-4 steps, each with label + body (the actual step language).`;
+Body shape is the same as every content type now: 20-35 short second-person blocks, scene before study (MARK'S EDITS item 11).
+
+For the howTo callout: EXACTLY 3 steps, each written as dialogue with the exact words in quotes.`;
 
     case "take":
-      return `**Take structure (Main Content body ~200-350 words):**
-1. Setup: state the conventional wisdom fairly, not as a strawman
-2. Flip: the contrarian position, no hedging
-3. Mechanism: 3-5 paragraphs naming WHY the contrarian view holds — assumptions, failure modes, pattern recognition
-4. Alternative: paint the shape of the right approach
-5. Close: lands hard
+      return `**Take structure (Mark's shape; see MARK'S EDITS item 11):**
+1. The meeting, recognized: 6-10 SHORT blocks in second person that put the reader in a room they know ("You know the meeting."). One-liners and single quoted lines are expected.
+2. The turn: a question to the reader ("Why?") and the answer, which is the take. ONE real documented source, told as a story with its own reveal. Then back to the reader's situation.
+3. What to do about it: the how-to is the conversation.
+Body: 20-35 blocks, median 15-20 words, 500-700 words total. NOT 3-5 essay paragraphs. NOT "reasoned argument prose."
 
-The main content is reasoned argument prose, NOT a procedural list. Use the howTo callout as a "What this looks like in practice" or "Three signals you're caught in the conventional wisdom" — not implementation steps.`;
+howTo: EXACTLY 3 steps, each a piece of dialogue (the exact question in quotes, the two or three things the prospect might say back, what each tells you). Title like "What to say when...". NEVER "Three signals you're..." (that is a diagnostic checklist, retired 2026-12-15).`;
 
     case "story":
-      return `**Story structure (Main Content body ~250-400 words):**
-1. Setup: specific anonymized advisor in a specific situation (location, practice stage, family, context)
-2. Choice point: the moment of tension that could have gone either way
-3. Decision and consequences: what was decided, immediate and downstream effects with texture
-4. Close: implicit. Don't announce the moral.
-
-The howTo callout can be optional or "What this story teaches" — but the story arc carries the issue, not bulleted lessons.`;
+      return `**Story structure (Mark's shape):**
+A second-person composite scene ("You know the meeting."), 20-35 short blocks, 500-750 words. NO invented named advisor, NO invented location/practice size/family/dollar figures. The reader is the advisor in the scene. ONE real documented source, told as a story. The howTo is three pieces of dialogue.`;
 
     case "rant":
       return `**Rant structure (Main Content body ~400-600 words):**
@@ -656,7 +652,7 @@ The Main Content closing must NOT restate The Number paragraph. Land somewhere n
     "theUnspoken": "<single italic narrative paragraph, 80-130 words, scene-anchored, dollar punchline>",
     "theFlip": { "conventional": "<conventional wisdom in quotes>", "reality": "<12-20 word reframe>" }
   },
-  "firstPull": { "paragraphs": ["<H1 body para 1 — narrative or named-convention-wisdom>", "<para 2>", "<para 3>"] },
+  "firstPull": { "paragraphs": ["<block 1: Mark noticing something, 1-2 sentences>", "<block 2: one quoted line, e.g. \"Let me think about it.\">", "<block 3: one line, e.g. You know the meeting.>", "<block 4: the scene, 2-4 short sentences>", "<block 5: ...>", "<block 6: a one-word or one-line question to the reader, e.g. Why?>", "<block 7: the answer>", "<block 8: one-line section heading where the piece turns>", "<block 9: the ONE study, told as a story>", "<... continue to 20-35 blocks total, median 15-20 words>"] },
   "worthKnowing": [
     {
       "category": "<one of: Practice | Tech | Compliance | Regulation | Markets | Tax | M&A | Industry>",
