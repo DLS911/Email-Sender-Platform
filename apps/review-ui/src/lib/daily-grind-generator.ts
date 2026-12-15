@@ -1405,6 +1405,7 @@ async function runTopicProposer(
   chronicleDue?: boolean,
   contentTypeOverride?: DailyGrindContentType,
   rebrand?: keyof typeof REBRAND_CONTEXTS,
+  topicHint?: string,
 ): Promise<{
   contentType: DailyGrindContentType;
   topic: string;
@@ -1449,6 +1450,7 @@ async function runTopicProposer(
     blockedConcepts,
     ...(chronicleDue ? { chronicleDue: true } : {}),
     ...(contentTypeOverride ? { contentTypeOverride } : {}),
+    ...(topicHint ? { topicHint } : {}),
   });
   // Rebrand override — prepend BEFORE the rest of the proposer prompt so
   // it's the first thing the model reads. Supersedes any "advisor newsletter"
@@ -4634,6 +4636,7 @@ export async function generateDailyGrindIssue(opts: {
         chronicleDue,
         opts.contentTypeOverride,
         opts.rebrand,
+        opts.topicHint,
       );
 
       // Semantic similarity check (only when a db is available).

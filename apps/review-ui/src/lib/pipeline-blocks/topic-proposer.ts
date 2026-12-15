@@ -60,6 +60,12 @@ export type TopicProposerInput = {
    * for chronicle). This is the enforcement layer.
    */
   contentTypeOverride?: "tactic" | "take" | "story" | "rant" | "special" | "chronicle";
+  /**
+   * HARD topic instruction from the operator (cron ?topicHint= or a hand run).
+   * 2026-12-15: the generator had been building this and dropping it; every
+   * test drifted off-brief. When set, the proposer MUST propose THIS topic.
+   */
+  topicHint?: string;
 };
 
 export type TopicProposerOutput = {
@@ -153,6 +159,21 @@ export function buildTopicProposerPrompt(input: TopicProposerInput): string {
     if (hintLines.length > 0) {
       sections.push(formatSection("Editorial Calendar Guidance", hintLines.join("\n")));
     }
+  }
+
+  if (input.topicHint) {
+    sections.push(
+      formatSection(
+        "⛔ ASSIGNED TOPIC — NOT OPTIONAL",
+        `The operator has assigned this issue's topic. Propose THIS and nothing else:
+
+"""
+${input.topicHint}
+"""
+
+Your job is to sharpen the angle and name the content type and frameworks for THIS topic, not to pick a different one. If recent issues look similar, find the un-covered angle INSIDE the assigned topic; do not substitute an adjacent subject (fees, compliance, insurance, business owners) because it feels fresher. A proposal off this topic is a failed proposal.`,
+      ),
+    );
   }
 
   // HARD LOCK — put at the very front of the task area so it shadows every
