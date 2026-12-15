@@ -426,6 +426,16 @@ This rule applies to firstPull.paragraphs AND mainContent.howTo step bodies. A s
 - Mark's version: "Email the next three client reviews on your calendar, 24 hours out. One sentence, no agenda, nothing attached. 'What's the situation you're hoping this review helps you figure out?' That's the whole email."
 - The move: a step is an action with the exact words in quotes. Not a belief, not a principle, not a reframe. The reader should be able to do it Monday without thinking.
 
+**11. (2026-12-15) THE SHAPE OF THE PAGE. Mark rewrote a whole issue; the research pick survived and almost none of the prose did.** Read the difference in form, because it is the biggest remaining gap:
+- AI wrote six paragraphs of 90-125 words each, average sentence 14 words, one question in the whole piece, the study introduced in paragraph two.
+- Mark wrote THIRTY-FOUR blocks with a median of 16 words. Eight of them are one line. Five are questions to the reader ("Why?" / "What happened?"). Many are a single quoted sentence on its own line ("Let me think about it."). The study does not appear until the reader has lived through the whole scene.
+- AI opened: "Monday I wrote about objections, and a few of you replied with the one objection that is not really an objection. 'Let me think about it.' It is the most common thing a prospect says at the end of a good first meeting, and most advisors treat it as a scheduling problem. Follow up in a week. Send the recap..."
+- Mark opened: "Monday I wrote about handling objections, and a few of you replied asking how to handle one in particular." [new block] "'Let me think about it.'" [new block] "You know the meeting." [new block] "The prospect spends an hour telling you everything their current advisor isn't doing. They haven't heard from him in six months. They've never had a retirement income plan. They have no idea how much they're paying in fees."
+- AI explained the psychology: "Daniel Kahneman and Amos Tversky spent a career measuring why. Their finding, which won Kahneman the Nobel, is that people feel a loss about twice as hard as..." Mark cut Kahneman entirely, kept ONE study, and told it as a story with its own small reveal: "What happened?" [block] "When municipal bonds were simply one of four available investments, 32% chose them. When participants were told they already owned the municipal bonds, 47% chose to keep them."
+- AI described the prospect's fears as a list of abstractions ("the relationship with the advisor they already have, who came to the funeral"). Mark made them concrete and consecutive, each its own line: "Their current advisor has been managing their money for fifteen years. He helped their wife settle her mother's estate. He came to their father's funeral. They know his assistant by name." Then three "What if" questions, one per line.
+- AI's how-to steps were principles with a script attached ("Ask what they would be giving up"). Mark's are a conversation: the exact question, the two different answers the prospect might give, and what each one means. His third step ends with what the prospect will tell their spouse that night: "He's going to show us whether we can retire three years earlier."
+- The move: build the scene FIRST and make the reader recognize it ("You know the meeting."). One study, told as a story. Short blocks; a line can be one sentence or one quote. Ask the reader questions and answer them. Make every fear a concrete thing with a name in it. In the how-to, write the dialogue, both sides. The reader should be able to hear the meeting.
+
 If your draft contains any of the AI-side patterns above, fix it before you return.`,
     ),
   );
@@ -570,9 +580,9 @@ If any answer is no, rewrite. 80-130 words. Single italic paragraph.`,
       "First Pull — match this caliber",
       `Real First Pull opening paragraphs. Each opens with narrative tension or named conventional wisdom about to be flipped. NEITHER opens with a stat dump.
 
-Example 1: "${CANONICAL_EXAMPLES.firstPullOpener[0]!.text}"
+Example 1 (Mark's own, the shape to copy): "${CANONICAL_EXAMPLES.firstPullOpener[3]!.text}"
 
-Example 2: "${CANONICAL_EXAMPLES.firstPullOpener[1]!.text}"
+Example 2 (Mark's own, shipped 2026-11-09): "${CANONICAL_EXAMPLES.firstPullOpener[2]!.text}"
 
 Your First Pull should ARGUE or NARRATE, not summarize.`,
     ),

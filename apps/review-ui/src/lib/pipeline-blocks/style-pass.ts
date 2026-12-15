@@ -37,11 +37,11 @@ function buildLengthBudgets(edition: "weekday" | "weekend", contentType: string)
   if (edition === "weekday") {
     switch (contentType) {
       case "tactic":
-        return "- Main section: 150-300 words\n- Worth Knowing: 120-180 words total";
+        return "- Main article (firstPull): 450-650 words across 20-35 short blocks\n- How-to: 3 steps, 350-500 words total, dialogue in quotes";
       case "take":
-        return "- Main section: 200-350 words\n- Worth Knowing: 120-180 words total";
+        return "- Main article (firstPull): 500-700 words across 20-35 short blocks\n- How-to: 3 steps, 350-500 words total, dialogue in quotes";
       case "story":
-        return "- Main section: 250-400 words\n- Worth Knowing: 120-180 words total";
+        return "- Main article (firstPull): 500-750 words across 20-35 short blocks\n- How-to: 3 steps, 350-500 words total, dialogue in quotes";
       case "rant":
         return "- Main section: 400-600 words\n- Worth Knowing: 120-180 words total";
       case "special":
@@ -103,7 +103,7 @@ export function buildStylePassPrompt(input: StylePassInput): string {
 
 **Sentence rhythm:**
 - Watch for sentence-pattern repetition within a section. If three consecutive sentences open the same way, vary one.
-- Watch for paragraph-length monotony. The voice mixes long and short paragraphs intentionally.
+- Paragraph length: Mark's page is many SHORT blocks (median 15-20 words, some one line, some a single quoted sentence). Do NOT merge short blocks or flag them as choppy. DO split any block over ~60 words at its natural seam.
 - Watch for transition phrase recycling within a single section.
 
 **Voice register:**

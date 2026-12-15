@@ -1241,10 +1241,10 @@ JSON OUTPUT:
 - openingTrifecta.theNumber: REQUIRED — produce the stat + description + sourceUrl + sourceName. This is the data anchor shown inline above the headline.
 - openingTrifecta.theUnspoken: output empty string "". Not rendered.
 - openingTrifecta.theFlip.conventional + reality: output empty strings. Not rendered.
-- firstPull.paragraphs: these ARE the main article body now (3-5 paragraphs, no separate "First Pull" header).
+- firstPull.paragraphs: these ARE the main article body now (no separate "First Pull" header). Write it the way Mark does (see MARK'S EDITS item 11): 20-35 SHORT blocks, median 15-20 words, several of them a single sentence or a single quoted line. A 100-word paragraph is wrong. Each array entry is one block; put a one-line section heading (e.g. "Your biggest competitor") as its own entry where the piece turns.
 - worthKnowing: output an empty array []. Not rendered.
 - mainContent.subhead: REQUIRED — the How to Practice section header.
-- mainContent.howTo.title + steps: REQUIRED — labeled step-by-step practice (3-5 steps).
+- mainContent.howTo.title + steps: REQUIRED — 3 steps. Each step body is a short scene with the exact words in quotes: what you say, what they might say back, and what you say to that. Not a principle.
 - mainContent.intro + mainContent.closing: output empty strings. Not rendered.
 - groundsForThought: output empty string "". Not rendered.
 - ancientTruth.verse + reference: REQUIRED — the Shot of Wisdom section (just verse + reference).
@@ -1260,7 +1260,7 @@ JSON OUTPUT:
   // looks like at this new structure. Reuses firstPullOpener examples since
   // those WERE the opening paragraph pattern.
   sections.push(
-    `# MAIN ARTICLE — write at this caliber (positive, value-forward)\n\nThe main article is firstPull.paragraphs. Each paragraph should argue or narrate — not summarize. The reader should finish knowing a specific MOVE they can try that will MAKE them something (dollars, time, closed clients, a hire that pays back).\n\nExample 1 (${CANONICAL_EXAMPLES.firstPullOpener[0]!.theme}):\n"${CANONICAL_EXAMPLES.firstPullOpener[0]!.text}"\n\nExample 2 (${CANONICAL_EXAMPLES.firstPullOpener[1]!.theme}):\n"${CANONICAL_EXAMPLES.firstPullOpener[1]!.text}"\n\nOpen with the UPSIDE the advisor can capture OR a brief scene of an advisor who did it right. Not with "most advisors are failing at X."`,
+    `# MAIN ARTICLE — write at this caliber (positive, value-forward)\n\nThe main article is firstPull.paragraphs. Each paragraph should argue or narrate — not summarize. The reader should finish knowing a specific MOVE they can try that will MAKE them something (dollars, time, closed clients, a hire that pays back).\n\nExample 1 (${CANONICAL_EXAMPLES.firstPullOpener[3]!.theme}):\n"${CANONICAL_EXAMPLES.firstPullOpener[3]!.text}"\n\nExample 2 (${CANONICAL_EXAMPLES.firstPullOpener[2]!.theme}):\n"${CANONICAL_EXAMPLES.firstPullOpener[2]!.text}"\n\nOpen with the UPSIDE the advisor can capture OR a brief scene of an advisor who did it right. Not with "most advisors are failing at X."`,
   );
 
   // Shot of Wisdom: verse + reference ONLY. Application paragraph was
