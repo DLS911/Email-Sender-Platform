@@ -76,7 +76,7 @@ export function buildStylePassPrompt(input: StylePassInput): string {
   sections.push(
     formatSection(
       "Style Rules to Enforce",
-      `**Em dash elimination.** Replace every em dash. Use periods, commas, parentheses, or restructure the sentence. The brand uses NO em dashes.
+      `**Em dash elimination.** Replace every em dash AND every en dash (–, including in ranges like $2K–$4K → "$2,000 to $4,000"). Use periods, commas, parentheses, or restructure the sentence. The brand uses NO em dashes.
 
 **Banned phrase categories (from language-guide module):**
 - Corporate-speak: "leverage," "synergy," "circle back," "boil the ocean," "bandwidth"
@@ -88,6 +88,7 @@ export function buildStylePassPrompt(input: StylePassInput): string {
 - Filler hedges: "of course your situation may vary," "consider whether," "it might be worth"
 - Generic transitions: "furthermore," "moreover," "in conclusion," "to that end"
 - AI vocabulary: "crucial," "robust," "comprehensive," "nuanced," "delve into," "let's explore"
+- Gendered composite characters: "his wife," "your wife," "the husband," "he/she" for an unnamed prospect or advisor → "their spouse," "the prospect," "they." (List 43 has female advisors; a REAL named person from research keeps their real pronouns.)
 - Author-position drift (Mark is not an advisor): "most of us," "we advisors," "our clients," "our practices," "our books" → "most advisors," "the advisors I work with," or second-person "you"
 - Unsourced-survey tells: "industry surveys show," "studies show," "research shows," "data suggests," "experts agree" when not immediately followed by a named publisher and year → flag in styleNotes; do NOT invent a source, do NOT delete the sentence (that's the fact-check block's call)
 - Hedge sandwiches: "that's not to say," "that doesn't mean," "to be fair," "this isn't about," "of course" (as a pre-defense) → cut the hedge clause, keep the claim

@@ -113,26 +113,20 @@ function formatStyleRules(formatStyle: FormatStyle): string {
 - The reader should feel a belief get dismantled, not receive a procedure.`;
 
     case "story":
-      return `**Format: STORY.** A REAL story, not a thesis in prose. The user feedback that triggered this rewrite: "it's more like when someone has a beat behind them and they are just talking. talking in third person. there is no intrigue." Fix that.
+      return `**Format: STORY.** A scene the reader recognizes, told the way Mark told the 2026-12-16 issue.
 
-**Required voice: FIRST PERSON — Mark narrating a scene.** Not third-person "the advisor." Mark is a witness or interlocutor: someone he knows did a thing, and he's telling you about it. Named characters, specific details. NEVER "the advisor saw..." or "the advisor realized..." — that's third-person documentary distance.
+**The scene is a COMPOSITE in second person, not an invented friend.** Open the way Mark does: "You know the meeting." Then narrate the meeting the reader has sat in a hundred times, in present tense, in short blocks: "The prospect spends an hour telling you everything their current advisor isn't doing. They haven't heard from him in six months..." The reader supplies the face. NEVER invent a named advisor, a friend in a named state, a firm size, a prospect's account balance, a fee that was charged, or a quote that a specific person said. Those details read as fabricated because they are, and Mark has rejected every issue that contained one. If the research contains a REAL documented case with a real name and a real source URL, you may use it, cited. Otherwise the scene is "you" and "the prospect."
 
-**Opener shape — DO NOT use the stock phone-call entry.** "I was on a call last week with a friend of mine" / "A guy I've known for years called about something" / "[Name] called me on a Tuesday" / "One of my clients called me" are RETIRED. Two consecutive issues opened that way in November 2026 and the reader noticed. Pick a different door into the scene: a text Mark got, a line someone said at dinner, something Mark read and then saw play out, a number on a screen, the moment after the call rather than the call. If the "RECENT OPENERS" section below is present, your first sentence must not share its shape with any of them.
+**Required structure:**
+1. **The meeting, recognized.** 6-10 short blocks that put the reader in the room. One-line blocks are good ("Then comes the familiar line."). A quoted line on its own ("Let me think about it.").
+2. **The turn.** A question to the reader ("Why?" / "What happened?") and the answer. ONE real study or documented source, told as a story with its own small reveal, not as a citation dump. Then back to the reader's meeting: what this means for what they are up against.
+3. **What to say.** The how-to is the conversation itself.
 
-**Required structure (classic narrative):**
-1. **Setup / mid-scene open.** Drop the reader into the middle of a moment: a phone call, a text, a conversation at a conference bar. Name the character ("Jim," "a friend I'll call David"). Give one visual anchor — the number on his screen, the way he said it, the pause before he answered.
-2. **The turn.** Something happens or gets said that makes everything shift. A client sentence Jim misread. A number he realized he'd been missing. The thing he thought was fine wasn't. Use DIALOGUE where it fits — put the client's actual words in quotes, put Jim's reaction in quotes. "He said, 'I just wanted to think about this for a while.' Jim told me later he almost missed it."
-3. **The payoff — what Mark took away.** Not "the lesson for advisors is..." but "what I took away from that call was..." or "the thing I keep coming back to is...". The lesson rides inside Mark's reflection, not stapled on.
+**howTo.steps: EXACTLY 3 entries, each a piece of DIALOGUE.** Label = the move in plain words. Body = the exact question in quotes, the two or three different things the prospect might say back, and what each answer tells you / what you say next. The reader should be able to hear the meeting. NEVER a principle, a belief, or a "do this Monday" procedure without the words.
 
-**howTo.steps: EXACTLY 2 entries.** They are story BEATS, not procedure steps. Each label names a moment ("The call" / "The pause"); each body is 3-5 sentences continuing the narration in Mark's voice. NEVER "do this" / "first/next/then" / numbered instructions. If you write a procedure, you've broken the format.
+**howTo.title**: "What to say when..." / "Three things to do before they leave your office:". Never "What happened" / "The turn" (those were the old fabricated-friend format).
 
-**howTo.title**: "What happened" / "The turn" / "How it played out". Never "How to:" / "Steps:" / "The checklist:".
-
-**mainContent.intro**: open mid-scene with a NAMED character and Mark as narrator. No thesis sentence first. The reader meets a person doing a thing, not an argument.
-
-**mainContent.closing**: Mark's own reflection on what the scene taught him. First person. Return to the character — where they are now, what they changed. The reader remembers Jim; the lesson rides along.
-
-**Hallmarks of success**: a reader could retell this story to someone else over coffee. There's a protagonist with a name. There's a moment of discovery. There's at least one quoted line. There's a stake. There's a turn. If you can't find those, you're writing a thesis in past tense, not a story — rewrite.`;
+**mainContent.intro**: open in second person, mid-scene. No thesis sentence first. No named character.`;
 
     case "data":
       return `**Format: DATA.** Evidence-forward. Numbers lead and carry every claim.
@@ -263,7 +257,7 @@ Round 6 raised the bar: it's not enough that the move is positive. It must be CA
 
 theMove has three fields:
 - "verb": the specific MOVE the reader will MAKE (an action verb + object: "Carve a planning-fee call out of the first prospect intro", "Call three past-year referrals back with a specific question", "Re-price one $400K household with a flat planning fee by December"). An action, not a diagnosis. If your verb is "stop", "quit", "avoid", "fix", "address", "document", "track", "monitor", or any flavor of defense/correction/passive-observation — rewrite. The verb must CAPTURE something, not just prevent or observe.
-- "gain": the specific GAIN this move captures. STRONG PREFERENCE for reader-personal quantification — a dollar amount PER CLIENT, PER DEAL, PER MONTH, PER YEAR, PER HOUSEHOLD, or a specific multiple / percentage / timeline the reader can project onto their own book. "34% more planning revenue per client" ✓. "11.6x multiple on exit" ✓. "An extra $6,800 per household by Q1" ✓. GENERIC "revenue upgrade", "closed clients", "retention lift" without a per-reader number WILL READ BLAND — attach the number if the research supports one. If the research honestly doesn't support a number, say "mechanism tease" instead of fabricating one, and lean on a specific-win noun ("a seat at the $200M-firm negotiation", "the single question that pulls Q1 forward 60 days").
+- "gain": the specific GAIN this move captures, named as a concrete outcome the reader can picture: a second appointment they want, a prospect who decides in the room, a client who stops shopping fees. Use a number ONLY if the research actually contains it with a source. Do NOT invent a per-client dollar amount, a percentage, or a multiple to make the gain sound bigger; an invented "$2K-$4K" is a fabrication tell and will be cut. A plain outcome beats a fake number.
 - "sentence": one plain sentence linking the two. Should sound like something an advisor would QUOTE their partner — not something they'd skim. E.g. "Re-price one $400K household with a flat planning fee by Thanksgiving and you'll pocket an extra $6,800 of margin on the same client, before you even touch the AUM number."
 
 HARD CHECKS the parser applies to theMove — if ANY fail, the whole draft is rejected and you'll be re-prompted:
