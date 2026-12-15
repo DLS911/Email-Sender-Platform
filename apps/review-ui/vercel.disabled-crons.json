@@ -1,0 +1,13 @@
+{
+  "note": "Daily Grind auto-generation crons removed from vercel.json on 2026-12-14 per Austin. To re-enable, move these back into vercel.json crons.",
+  "crons": [
+    {
+      "path": "/api/cron/daily-grind-generate?mode=tomorrow",
+      "schedule": "0 22 * * 0,2,4"
+    },
+    {
+      "path": "/api/cron/daily-grind-generate?mode=today",
+      "schedule": "0 9 * * 1,3,5"
+    }
+  ]
+}
