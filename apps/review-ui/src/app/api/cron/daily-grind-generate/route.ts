@@ -67,7 +67,7 @@ async function handle(req: Request): Promise<NextResponse> {
       brain_concepts: result.brainConceptsPersisted ?? 0,
       error: result.error ?? null,
     });
-    return NextResponse.json(result);
+    return NextResponse.json({ deploySha: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local", ...result });
   } catch (err) {
     const error_message = err instanceof Error ? err.message : String(err);
     logger.error("cron.daily_grind_generate.fatal", { error_message });
