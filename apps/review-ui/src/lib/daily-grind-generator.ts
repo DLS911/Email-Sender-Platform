@@ -152,7 +152,7 @@ const WRITER_TEMPERATURE = 0.45;
 // — the real fix for the parse failure was the state-machine
 // repairJson pass (same commit), not more token headroom. Typical
 // issue stays well under 5000 tokens.
-const WRITER_MAX_TOKENS = 5000;
+const WRITER_MAX_TOKENS = 9000; // 2026-12-15: 20-35 block body + 3 dialogue steps overflowed 5000 (writer_phase_failed: missing mainContent)
 const WEB_SEARCH_MAX_USES = 8;
 
 /**

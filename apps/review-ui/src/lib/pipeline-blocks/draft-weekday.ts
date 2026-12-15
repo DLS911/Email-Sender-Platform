@@ -652,7 +652,7 @@ The Main Content closing must NOT restate The Number paragraph. Land somewhere n
     "theUnspoken": "<single italic narrative paragraph, 80-130 words, scene-anchored, dollar punchline>",
     "theFlip": { "conventional": "<conventional wisdom in quotes>", "reality": "<12-20 word reframe>" }
   },
-  "firstPull": { "paragraphs": ["<block 1: Mark noticing something, 1-2 sentences>", "<block 2: one quoted line, e.g. \"Let me think about it.\">", "<block 3: one line, e.g. You know the meeting.>", "<block 4: the scene, 2-4 short sentences>", "<block 5: ...>", "<block 6: a one-word or one-line question to the reader, e.g. Why?>", "<block 7: the answer>", "<block 8: one-line section heading where the piece turns>", "<block 9: the ONE study, told as a story>", "<... continue to 20-35 blocks total, median 15-20 words>"] },
+  "firstPull": { "paragraphs": ["<block 1: Mark noticing something, 1-2 sentences>", "<block 2: one quoted line, e.g. 'Let me think about it.'>", "<block 3: one line, e.g. You know the meeting.>", "<block 4: the scene, 2-4 short sentences>", "<block 5: ...>", "<block 6: a one-word or one-line question to the reader, e.g. Why?>", "<block 7: the answer>", "<block 8: one-line section heading where the piece turns>", "<block 9: the ONE study, told as a story>", "<... continue to 20-35 blocks total, median 15-20 words>"] },
   "worthKnowing": [
     {
       "category": "<one of: Practice | Tech | Compliance | Regulation | Markets | Tax | M&A | Industry>",
