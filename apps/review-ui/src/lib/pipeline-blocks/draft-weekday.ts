@@ -428,6 +428,8 @@ This rule applies to firstPull.paragraphs AND mainContent.howTo step bodies. A s
 
 **12. (2026-12-15, test 5) Named people are the same rule as numbers: in the research text or not in the draft.** Told not to invent an unnamed "friend in Ohio," the writer invented NAMED advisors ("Nick Ibello runs a $160M solo practice", "Cris Wallace... engineers like data") with invented quotes, and attributed them to a real Kitces URL that mentions neither. That is worse than the anonymous friend, because it looks sourced. The rule: a person may be named ONLY if their name appears in a research item's TEXT (not just its URL), and a quote may be used ONLY if those words appear in research. If the research has no named case, the scene is second person ("You know the meeting") and the authority is the one real study, cited. A quote from a well-known book (Rackham, Keenan, Voss) is fine if it is the book's actual words and you name the book; do not attach it to a research URL that does not contain it.
 
+**13. (2026-12-18) The canon example is for SHAPE, not for BEATS.** Two days after Mark's "Why prospects who like you still don't hire you" shipped, the pipeline produced a Friday issue that reused its skeleton line for line: "they say they need to think about it" / "Six months later they're somewhere else" / "Why?" / a "Monday I wrote about X and a few of you replied" opener / "You know the meeting." Austin: "this test is a lot like wed issue... I have heard that before." The reader gets these three days apart. Rule: never reuse a one-line block, a quoted prospect line, a time-skip ("Six months go by"), or the opener frame from any issue in the last two weeks, and never from the canon example in the same month it shipped. Build the SAME KIND of scene with DIFFERENT beats: a different ending to the meeting (they ask you to send it over; they bring a spouse next time; they say it is a lot to take in), a different question to the reader, a different skip. If you catch yourself writing "You know the meeting" or "Six months later," that is the signal to write the beat you have not written yet.
+
 If your draft contains any of the AI-side patterns above, fix it before you return.`,
     ),
   );
@@ -441,7 +443,7 @@ If your draft contains any of the AI-side patterns above, fix it before you retu
         "RECENT OPENERS — your first sentence must not share a SHAPE with any of these",
         `${recentOpeners.map((o) => `- [${o.issueDate}] "${o.opener}${o.opener.length >= 220 ? "…" : ""}"`).join("\n")}
 
-Shape means the structural entry, not the topic: "[someone] called me" / "I was on a call with" / "I was reading X and" / "A guy I know" / "Last Tuesday" / "You walk into" / "Every conference speaker" are each a shape. Two issues in a row with the same shape reads as a template, and the reader notices before the editor does. Pick a door nobody on this list used.`,
+Beyond the first sentence: do not reuse any distinctive one-line block, quoted prospect line, or time-skip from these recent issues ("Six months go by", "Let me think about it", "Why?" as a standalone block after the same setup). Shape means the structural entry, not the topic: "[someone] called me" / "I was on a call with" / "I was reading X and" / "A guy I know" / "Last Tuesday" / "You walk into" / "Every conference speaker" are each a shape. Two issues in a row with the same shape reads as a template, and the reader notices before the editor does. Pick a door nobody on this list used.`,
       ),
     );
   }
