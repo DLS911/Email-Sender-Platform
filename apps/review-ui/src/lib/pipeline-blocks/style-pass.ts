@@ -88,6 +88,7 @@ export function buildStylePassPrompt(input: StylePassInput): string {
 - Filler hedges: "of course your situation may vary," "consider whether," "it might be worth"
 - Generic transitions: "furthermore," "moreover," "in conclusion," "to that end"
 - AI vocabulary: "crucial," "robust," "comprehensive," "nuanced," "delve into," "let's explore"
+- Sincerity intensifiers (Austin 2026-12-18: "ai uses the word real a lot"): "real," "really," "actual," "actually," "genuine," "genuinely," "truly," "honestly" as emphasis → delete the word; the sentence is stronger without it ("built something real" → "built something excellent"; "the actual close" → "the close"). Keep only when it carries a literal contrast (real vs. hypothetical).
 - Gendered composite characters: "his wife," "your wife," "the husband," "he/she" for an unnamed prospect or advisor → "their spouse," "the prospect," "they." (List 43 has female advisors; a REAL named person from research keeps their real pronouns.)
 - Author-position drift (Mark is not an advisor): "most of us," "we advisors," "our clients," "our practices," "our books" → "most advisors," "the advisors I work with," or second-person "you"
 - Unsourced-survey tells: "industry surveys show," "studies show," "research shows," "data suggests," "experts agree" when not immediately followed by a named publisher and year → flag in styleNotes; do NOT invent a source, do NOT delete the sentence (that's the fact-check block's call)
