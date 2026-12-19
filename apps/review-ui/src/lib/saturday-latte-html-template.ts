@@ -58,6 +58,8 @@ export type SaturdayLatteContent = {
     tastingMenu?: string[]; // up to 3, aligns with tastingMenu array
     hostsCorner?: string;
     theDrive?: string;
+    /** Optional photo credits rendered under the hero / cover-detail (2026-12-19: real LOC photos need a credit line). */
+    captions?: { hero?: string; coverDetail?: string };
   };
   tastingMenu: TastingMenuItem[];
   hostsCorner: {
@@ -122,23 +124,25 @@ function divider(): string {
   return `<tr><td style="padding: 0 48px;"><div style="border-top: 1px solid #e8e4de; margin: 40px 0;"></div></td></tr>`;
 }
 
-function renderHeroImage(url: string | undefined, alt: string): string {
+function renderHeroImage(url: string | undefined, alt: string, caption?: string): string {
   if (!url) return "";
+  const cap = caption ? `<tr><td style="padding: 8px 48px 0 48px;"><p style="font-size: 12px; color: #9a8b7a; margin: 0; line-height: 1.5;">${escapeHtml(caption)}</p></td></tr>` : "";
   return `<tr>
   <td style="padding: 0;">
     <img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" width="600" style="display: block; width: 100%; max-width: 600px;">
   </td>
-</tr>`;
+</tr>${cap}`;
 }
 
-function renderCoverDetailImage(url: string | undefined, alt: string): string {
+function renderCoverDetailImage(url: string | undefined, alt: string, caption?: string): string {
   if (!url) return "";
+  const cap = caption ? `<tr><td style="padding: 8px 0 0 0;"><p style="font-size: 12px; color: #9a8b7a; margin: 0; line-height: 1.5;">${escapeHtml(caption)}</p></td></tr>` : "";
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin: 24px 0;">
   <tr>
     <td>
       <img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" width="504" style="display: block; width: 100%; max-width: 504px; border-radius: 8px;">
     </td>
-  </tr>
+  </tr>${cap}
 </table>`;
 }
 
@@ -269,7 +273,7 @@ export function renderSaturdayLatteHtml(
     for (let i = 0; i < paras.length; i++) {
       out.push(paras[i]!);
       if (i + 1 === insertAt) {
-        out.push(renderCoverDetailImage(images.coverDetail, content.coverStoryHeadline));
+        out.push(renderCoverDetailImage(images.coverDetail, content.coverStoryHeadline, images.captions?.coverDetail));
       }
     }
     return out.join("\n");
@@ -314,7 +318,7 @@ export function renderSaturdayLatteHtml(
             </td>
           </tr>
 
-          ${renderHeroImage(images.hero, content.coverStoryHeadline)}
+          ${renderHeroImage(images.hero, content.coverStoryHeadline, images.captions?.hero)}
 
           <!-- COVER STORY -->
           <tr>
